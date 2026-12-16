@@ -9,7 +9,7 @@ ARG MONERO_BRANCH=v0.18.5.5
 ARG MONERO_COMMIT_HASH=618450bc6b3c9fc87f82156c9b6153f6af00b814
 
 # Select Alpine 3 for the build image base
-FROM alpine:3.25.1@sha256:d9cf96350ec9866cddd85dd2e5aabdde338cd3171de5cac73f2d3f02f3eb21e6 AS build
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 LABEL author="seth@sethforprivacy.com" \
       maintainer="seth@sethforprivacy.com"
 
@@ -113,7 +113,7 @@ RUN set -ex && strip --strip-unneeded /monero/build/release/bin/monero-wallet-rp
 
 # Begin final image build
 # Select Alpine 3 for the base image
-FROM alpine:3.25.1@sha256:d9cf96350ec9866cddd85dd2e5aabdde338cd3171de5cac73f2d3f02f3eb21e6 AS final
+FROM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS final
 
 # Upgrade base image
 RUN set -ex && apk --update --no-cache upgrade
